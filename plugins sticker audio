@@ -1,0 +1,52 @@
+
+const axios = require('axios');
+
+module.exports = {
+  name: 'stickersong',
+  alias: ['s'],
+  category: 'media',
+  desc: 'Add music to a replied sticker',
+
+  async exec(sock, msg, args) {
+    try {
+      const jid = msg.key.remoteJid;
+      const quoted = msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+
+      if (!quoted?.stickerMessage) {
+        return sock.sendMessage(jid, {
+          text: '❌ কোনো Sticker-এ Reply করে .s SONG_URL লিখুন।'
+        }, { quoted: msg });
+      }
+
+      const url = args.join(' ').trim();
+
+      if (!url || !/^https?:\/\//i.test(url)) {
+        return sock.sendMessage(jid, {
+          text: '🎵 ব্যবহার:\n.s https://example.com/song.mp3'
+        }, { quoted: msg });
+      }
+
+      await sock.sendMessage(jid, {
+        sticker: await (async () => {
+          const buffer = await sock.downloadMediaMessage({
+            key: msg.key,
+            message: { stickerMessage: quoted.stickerMessage }
+          });
+          return buffer;
+        })()
+      }, { quoted: msg });
+
+      await sock.sendMessage(jid, {
+        audio: { url },
+        mimetype: 'audio/mpeg',
+        ptt: false
+      }, { quoted: msg });
+
+    } catch (error) {
+      console.error('StickerSong Error:', error);
+      await sock.sendMessage(msg.key.remoteJid, {
+        text: '❌ গান পাঠানো যায়নি। URL পরীক্ষা করুন।'
+      }, { quoted: msg });
+    }
+  }
+};
