@@ -35,7 +35,7 @@ The Vercel button opens the repository import flow. Set the Vercel project **Roo
 
 ### Pair WhatsApp on Heroku
 
-The **Pair on Heroku** button above opens this section. A README cannot use one fixed pair URL for every deployment because Heroku assigns each app its own name. After deploying, open your app's home page at `https://<your-heroku-app-name>.herokuapp.com/` and submit a phone number with its country code. You can also add the bot to your Telegram group and send:
+The **Pair on Heroku** button above opens this section. A README cannot use one fixed pair URL for every deployment because Heroku assigns each app its own name. The deploy flow now redirects to the app home page after a successful deployment. To manage the app, open the [Heroku dashboard](https://dashboard.heroku.com/apps), select the app, then use **Open app** or **More → View logs**. After deploying, open your app's home page at `https://<your-heroku-app-name>.herokuapp.com/` and submit a phone number with its country code. You can also add the bot to your Telegram group and send:
 
 ```text
 /pair +919641092392
@@ -52,7 +52,7 @@ On WhatsApp, open **Linked Devices → Link a Device → Link with phone number 
 
 ## Configuration
 
-Set `BOT_TOKEN_TELEGRAM` and `TG_GROUP_ID` for Telegram integration. `BOT_PREFIX` defaults to `.`, `PAIR_CODE` defaults to `POBIPAUL` (shown as `POBI-PAUL`), `AUTH_DIR` defaults to `./sessions`, and `DATA_DIR` defaults to `./data`. `PORT` is supplied by most platforms. Set `OFFTELEBOT=true` if you do not want to initialize the Telegram bot. Plugin responses use the fixed signature `*⎯꯭̽ꪹ𝐏𝐚𝐛𝐢𝐭𝐫𝐚 𝐏𝐚𝐮𝐥⎯꯭̽💜*`.
+Set `BOT_TOKEN_TELEGRAM` and `TG_GROUP_ID` for Telegram integration. Leave `OFFTELEBOT` unset or set it to `false`; setting it to `true` disables Telegram initialization. The bot uses Telegram long polling on Heroku and clears an old webhook before polling, so do not run a second copy of the same token elsewhere. `BOT_PREFIX` defaults to `.`, `PAIR_CODE` defaults to `POBIPAUL` (shown as `POBI-PAUL`), `AUTH_DIR` defaults to `./sessions`, and `DATA_DIR` defaults to `./data`. `PORT` is supplied by most platforms. Plugin responses use the fixed signature `*⎯꯭̽ꪹ𝐏𝐚𝐛𝐢𝐭𝐫𝐚 𝐏𝐚𝐮𝐥⎯꯭̽💜*`.
 
 For persistent WhatsApp logins, mount durable storage at `/data` and set `AUTH_DIR=/data/sessions` and `DATA_DIR=/data/data`. On Railway, create and mount a volume at `/data`. Heroku's dyno filesystem is ephemeral, so local files alone do not survive dyno restarts.
 

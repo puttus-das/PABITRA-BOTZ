@@ -60,10 +60,9 @@ export default async function initializeTelegramBot(manager) {
 
   const { default: TelegramBot } = await import("node-telegram-bot-api");
 
-  const tbot = new TelegramBot(
-    BOT_TOKEN,
-    USE_WEBHOOK ? { polling: false } : { polling: { interval: 3000, params: { timeout: 30 } } }
-  );
+  // Start with polling disabled. In polling mode we must remove any webhook
+  // left by an earlier deployment before calling getUpdates/startPolling.
+  const tbot = new TelegramBot(BOT_TOKEN, { polling: false });
 
   tbot.on("polling_error", (e) => console.error("❗ [bot.js] Polling error:", e?.message || e));
   tbot.on("webhook_error", (e) => console.error("❗ [bot.js] Webhook error:", e?.message || e));
@@ -1384,7 +1383,17 @@ export default async function initializeTelegramBot(manager) {
       console.error("[bot.js] Webhook setup failed:", e?.message);
     }
   } else {
-    console.log("[bot.js] ℹ️ Polling mode active.");
+    try {
+      await tbot.deleteWebHook({ drop_pending_updates: false });
+      await tbot.startPolling({ interval: 3000, params: { timeout: 30 } });
+      console.log("[bot.js] ✅ Polling started (webhook cleared).");
+    } catch (e) {
+      console.error(
+        "[bot.js] ❌ Polling startup failed. Check BOT_TOKEN, ensure only one dyno/process uses this token, and remove any competing webhook.",
+        e?.message || e
+      );
+      throw e;
+    }
   }
 
   tbot.cleanup = async () => {

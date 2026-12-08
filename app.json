@@ -5,6 +5,7 @@
   "logo": "https://raw.githubusercontent.com/puttus-das/PABITRA-BOTZ/main/plugins/bin/tg_dp.jpg",
   "keywords": ["whatsapp", "telegram", "baileys", "nodejs"],
   "stack": "heroku-24",
+  "success_url": "/",
   "buildpacks": [
     {
       "url": "heroku/nodejs"
