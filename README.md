@@ -35,7 +35,7 @@ The Vercel button opens the repository import flow. Set the Vercel project **Roo
 
 ### Pair WhatsApp on Heroku
 
-The **Pair on Heroku** button above opens this section. A README cannot use one fixed pair URL for every deployment because Heroku assigns each app its own name. The deploy flow now redirects to the app home page after a successful deployment. To manage the app, open the [Heroku dashboard](https://dashboard.heroku.com/apps), select the app, then use **Open app** or **More → View logs**. After deploying, open your app's home page at `https://<your-heroku-app-name>.herokuapp.com/` and submit a phone number with its country code. You can also add the bot to your Telegram group and send:
+The **Pair on Heroku** button above opens this section. A README cannot use one fixed pair URL for every deployment because Heroku assigns each app its own name. The deploy flow now redirects to the app home page after a successful deployment. To manage the app, open the [Heroku dashboard](https://dashboard.heroku.com/apps), select the app, then use **Open app** or **More → View logs**. After deploying, open your app's home page at `https://<your-heroku-app-name>.herokuapp.com/` and submit a phone number with its country code. The Telegram bot username appears in the Heroku log after `getMe` succeeds. Open that bot directly and send `/pair +919641092392`; pairing works in a private chat and in the configured group. You can also add the bot to your Telegram group and send:
 
 ```text
 /pair +919641092392

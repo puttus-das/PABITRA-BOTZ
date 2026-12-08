@@ -1177,8 +1177,9 @@ export default async function initializeTelegramBot(manager) {
 
     // /pair
     if (cmd === "pair") {
-      if (isPrivate(msg)) return redirectToGroup(chatId, replyId);
-      if (!isAllowedGroup(msg)) return;
+      // Pairing is safe to request in a private chat and avoids failures when
+      // the configured group ID does not match the group link being used.
+      if (!isPrivate(msg) && !isAllowedGroup(msg)) return;
 
       if (!args) {
         return safeReply(
