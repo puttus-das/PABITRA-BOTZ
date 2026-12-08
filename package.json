@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "build": "node index.js",
     "test": "node --test test/*.test.js"
   },
   "keywords": [
