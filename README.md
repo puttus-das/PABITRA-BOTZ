@@ -25,9 +25,9 @@ The bot is a long-running Node.js process. Choose one backend host; the bundled 
 
 Heroku app code cannot prevent Heroku from deleting an inactive account. Heroku currently defines an account as inactive when its owner has not logged in to the Dashboard, CLI, or API for 365 days **and** has not used a paid resource for 6 months. Log in to Heroku periodically and keep your account and billing in good standing. See [Heroku account management](https://devcenter.heroku.com/articles/account-management).
 
-This repository's [`app.json`](app.json) uses an Eco web dyno by default. Eco web dynos sleep after 30 minutes without web traffic, so that setting does not promise 24/7 bot uptime. For an always-on dyno, choose a paid Basic dyno in Heroku; this can add recurring charges. Do not use a keep-alive pinger as a substitute: Heroku says monitoring pingers can keep Eco dynos awake and consume the shared monthly Eco hours. See [Eco dyno hours](https://devcenter.heroku.com/articles/eco-dyno-hours).
+This repository's [`app.json`](app.json) requests one paid Basic web dyno by default. Basic avoids Eco's inactivity sleep, but it is a paid Heroku resource. Keep exactly one process running for this bot (`web: npm start`); starting both a web and worker copy would make the Telegram polling and WhatsApp session compete with each other. Do not use a keep-alive pinger as a substitute for a paid dyno. See [Eco dyno hours](https://devcenter.heroku.com/articles/eco-dyno-hours).
 
-Heroku also restarts dynos at least daily and discards local filesystem changes on restart. That is separate from account/app deletion. WhatsApp session files stored only on the dyno can be lost, so use durable external session storage or be prepared to pair again after a restart. See [Heroku dyno restarts](https://devcenter.heroku.com/articles/dyno-restarts).
+Heroku still restarts dynos at least daily and discards local filesystem changes on restart. That is separate from account/app deletion. WhatsApp session files stored only on the dyno can be lost, so use durable external session storage or be prepared to pair again after a restart. A Heroku config change or deploy also restarts the dyno. See [Heroku dyno restarts](https://devcenter.heroku.com/articles/dyno-restarts).
 
 ### Vercel
 
@@ -76,7 +76,7 @@ docker run -d --name pabitra-bot --restart unless-stopped \
 
 - The repository root contains the WhatsApp/Telegram backend.
 - `website/` contains the static website, served by the backend or deployable separately.
-- `Procfile` and `app.json` provide Heroku deployment metadata.
+- `Procfile` and `app.json` provide Heroku deployment metadata. The Procfile intentionally defines only `web: npm start` so the bot is not started twice.
 - `Dockerfile`, `render.yaml`, `render-free.yaml`, and `railway.json` provide other deployment configurations.
 - `package-lock.json` pins dependencies for `npm ci`.
 
