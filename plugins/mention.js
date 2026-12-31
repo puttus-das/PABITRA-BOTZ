@@ -2,6 +2,8 @@ import { Module } from "../lib/plugins.js";
 import config from "../config.js";
 import { getTheme } from "../Themes/themes.js";
 import { db } from "../lib/client.js";
+import fs from "fs";
+import { pickMenuImage } from "./menu.js";
 
 
 const audioUrl = "https://files.catbox.moe/004ilx.ogg";
@@ -22,13 +24,19 @@ Module({ on: 'text' })(async (message) => {
   try {
     if (!message.isMentioned) return
     const botNumber = getBotNumberFromConn(message.conn);
-   const cfg = db.get(botNumber, "mention", false)
-    if (!cfg) return;
+    const cfg = db.get(botNumber, "mention", true)
+    if (process.env.MENTION_MEDIA_ENABLED === "false" || cfg === false) return;
 
     try {
-      
+      const imagePath = pickMenuImage();
+      if (fs.existsSync(imagePath)) {
+        await message.conn.sendMessage(message.from, {
+          image: fs.readFileSync(imagePath),
+          caption: `🎶 ${name}\n${name2}`,
+        }, { quoted: message.gift || message.key });
+      }
 
-await message.conn.sendMessage(message.from, {
+      await message.conn.sendMessage(message.from, {
   audio: { url: audioUrl },
   mimetype: "audio/ogg; codecs=opus",
   ptt: true,
@@ -44,7 +52,7 @@ await message.conn.sendMessage(message.from, {
       showAdAttribution: false
     }
   }
-},{ quoted: message.key });
+},{ quoted: message.gift || message.key });
     } catch (err) {
       console.error('mention module error:', err);
     }

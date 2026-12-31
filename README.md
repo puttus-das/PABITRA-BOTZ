@@ -54,6 +54,14 @@ On WhatsApp, open **Linked Devices → Link a Device → Link with phone number 
 
 Set `BOT_TOKEN_TELEGRAM` and `TG_GROUP_ID` for Telegram integration. Leave `OFFTELEBOT` unset or set it to `false`; setting it to `true` disables Telegram initialization. The bot uses Telegram long polling on Heroku and clears an old webhook before polling, so do not run a second copy of the same token elsewhere. `BOT_PREFIX` defaults to `.`, `PAIR_CODE` defaults to `POBIPAUL` (shown as `POBI-PAUL`), `AUTH_DIR` defaults to `./sessions`, and `DATA_DIR` defaults to `./data`. `PORT` is supplied by most platforms. Plugin responses use the fixed signature `*⎯꯭̽ꪹ𝐏𝐚𝐛𝐢𝐭𝐫𝐚 𝐏𝐚𝐮𝐥⎯꯭̽💜*`.
 
+## WhatsApp media features
+
+`.menu` now selects a local menu image at random and avoids immediately repeating the previous image when more than one image is available. The four supplied images are stored in `plugins/bin/menu/`. `.randomimage` (aliases `.randimg` and `.randompic`) sends one random menu image.
+
+Use `.qr <text-or-url>` or `.qrcode <text-or-url>` to create a PNG QR image. Use `.imageurl <public-image-url>` (aliases `.imgurl` and `.showurl`) to display a public image and receive a QR for the same URL. The QR opens its encoded public URL in the scanner's browser; it cannot automatically send a second WhatsApp image message. The existing `.url` command remains the media-to-Catbox uploader.
+
+When the bot is mentioned, it sends a random local image followed by the configured audio reply. Set `MENTION_MEDIA_ENABLED=false` to disable this behavior globally, or keep the per-bot database setting `mention` set to `false` if your deployment already manages that setting.
+
 For persistent WhatsApp logins, mount durable storage at `/data` and set `AUTH_DIR=/data/sessions` and `DATA_DIR=/data/data`. On Railway, create and mount a volume at `/data`. Heroku's dyno filesystem is ephemeral, so local files alone do not survive dyno restarts.
 
 ## Run with Docker

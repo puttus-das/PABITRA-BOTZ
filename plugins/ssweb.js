@@ -26,9 +26,9 @@ Module({
 });
 
 Module({
-  command: 'qr',
+  command: 'qrapi',
   package: 'tools',
-  description: 'Generate QR code',
+  description: 'Generate a QR code through the legacy remote API',
 })(async (message, match) => {
   const text = match || message.quoted?.text;
   if (!text) return await message.send('_text required_');
