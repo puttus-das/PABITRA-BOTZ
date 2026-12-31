@@ -62,6 +62,8 @@ Use `.qr <text-or-url>` or `.qrcode <text-or-url>` to create a PNG QR image. Use
 
 When the bot is mentioned, it sends a random local image followed by the configured audio reply. Set `MENTION_MEDIA_ENABLED=false` to disable this behavior globally, or keep the per-bot database setting `mention` set to `false` if your deployment already manages that setting.
 
+`.fake` (aliases `.fakevideo` and `.demovideo`) sends a prerecorded video from the local GitHub asset pool. Reply to an existing video with `.fake` to resend that video, or use `.fake` by itself for a random demo clip. The caption clearly says that it is a demo and **not a real WhatsApp video call**; Baileys does not provide a safe fake incoming-call simulation.
+
 ## Telegram menu and pairing media
 
 Telegram `/start`, `/menu`, and `/help` use the same local image pool. Each successful `/pair +country-code-number` response now selects a different random image when possible, then sends the pairing code with the existing copy-code and channel/group buttons. The pairing code itself remains text-based and expires quickly; never share it publicly.
