@@ -56,11 +56,15 @@ Set `BOT_TOKEN_TELEGRAM` and `TG_GROUP_ID` for Telegram integration. Leave `OFFT
 
 ## WhatsApp media features
 
-`.menu` now selects a local menu image at random and avoids immediately repeating the previous image when more than one image is available. The four supplied images are stored in `plugins/bin/menu/`. `.randomimage` (aliases `.randimg` and `.randompic`) sends one random menu image.
+`.menu` (also `.list`) now selects a local menu image at random and avoids immediately repeating the previous image when more than one image is available. The interactive menu includes owner, list, pair, ping, and contact buttons with compact emoji styling. The four supplied images are stored in `plugins/bin/menu/`. `.randomimage` (aliases `.randimg` and `.randompic`) sends one random menu image.
 
 Use `.qr <text-or-url>` or `.qrcode <text-or-url>` to create a PNG QR image. Use `.imageurl <public-image-url>` (aliases `.imgurl` and `.showurl`) to display a public image and receive a QR for the same URL. The QR opens its encoded public URL in the scanner's browser; it cannot automatically send a second WhatsApp image message. The existing `.url` command remains the media-to-Catbox uploader.
 
 When the bot is mentioned, it sends a random local image followed by the configured audio reply. Set `MENTION_MEDIA_ENABLED=false` to disable this behavior globally, or keep the per-bot database setting `mention` set to `false` if your deployment already manages that setting.
+
+## Telegram menu and pairing media
+
+Telegram `/start`, `/menu`, and `/help` use the same local image pool. Each successful `/pair +country-code-number` response now selects a different random image when possible, then sends the pairing code with the existing copy-code and channel/group buttons. The pairing code itself remains text-based and expires quickly; never share it publicly.
 
 For persistent WhatsApp logins, mount durable storage at `/data` and set `AUTH_DIR=/data/sessions` and `DATA_DIR=/data/data`. On Railway, create and mount a volume at `/data`. Heroku's dyno filesystem is ephemeral, so local files alone do not survive dyno restarts.
 

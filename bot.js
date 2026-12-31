@@ -19,7 +19,7 @@ let lastTgMenuImage = "";
 function pickTgMenuImagePath() {
   try {
     const inMenuDir = fs.readdirSync(TG_MENU_DIR)
-      .filter((file) => /\.(jpe?g|png)$/i.test(file) && file !== "menu-pabitra-new.jpg")
+      .filter((file) => /\.(jpe?g|png)$/i.test(file))
       .map((file) => path.join(TG_MENU_DIR, file));
     const legacyImages = ["menu.jpg", "menu_pabitra_old.jpg", "menu2-thumb.jpg", "menu_thumb.jpg"]
       .map((file) => path.join(__dirname_tg, "plugins", "bin", file))
@@ -508,7 +508,7 @@ export default async function initializeTelegramBot(manager) {
     const pairMsg = await sendDp(chatId, text, {
       reply_to_message_id: replyToId,
       reply_markup,
-    });
+    }, true);
 
     if (pairMsg?.message_id) {
       const WATCH_TIMEOUT_MS = 5 * 60 * 1000;

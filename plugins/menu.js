@@ -71,17 +71,14 @@ function makeButton(displayText, id) {
 export function buildMenuButtons(prefix = ".", owner = "919641092392") {
   const ownerUrl = `https://wa.me/${String(owner).replace(/\D/g, "")}`;
   return [
-    makeButton("━[ 𝐏ɪɴɢ ]━", `${prefix}ping`),
+    makeButton("😌 —͞𝐏ᴀʙɪᴛʀᴀ-𝐁ᴏᴛ♡", `${prefix}owner`),
+    makeButton("📜 𝐋ɪsᴛ", `${prefix}list`),
+    makeButton("📍 𝐏ᴀɪʀ", `${prefix}pair`),
+    makeButton("🏷️ 𝐏ɪɴɢ", `${prefix}ping`),
     {
       name: "cta_url",
-      buttonParamsJson: JSON.stringify({ display_text: "━[ 𝐎ᴡɴᴇʀ ]━", url: ownerUrl, merchant_url: ownerUrl }),
+      buttonParamsJson: JSON.stringify({ display_text: "💜 𝐎ᴡɴᴇʀ 𝐂ᴏɴᴛᴀᴄᴛ", url: ownerUrl, merchant_url: ownerUrl }),
     },
-    {
-      name: "cta_url",
-      buttonParamsJson: JSON.stringify({ display_text: "━[ 𝐏ᴀɪʀ 𝐂ᴏᴅᴇ ]━", url: PAIR_URL, merchant_url: PAIR_URL }),
-    },
-    makeButton("━[ 𝐕ɪᴅᴇᴏ ]━", `${prefix}musicvideo`),
-    makeButton("━[ 𝐀ᴜᴅɪᴏ ]━", `${prefix}audio`),
   ];
 }
 
@@ -100,6 +97,7 @@ export function buildMenuText(message = {}, prefix = ".") {
   });
   const header = [
     `*━━⟪ ${BOT_NAME} ⟫━━*`,
+    `*📍 ᴡʜᴀᴛsᴀᴘᴘ ᴍᴜʟᴛɪ-ᴅᴇᴠɪᴄᴇ ᴍᴇɴᴜ*`,
     "",
     `*┃ ◈ ᴍᴏᴅᴇ      ➤ ${bold(mode ? "PUBLIC" : "PRIVATE")}*`,
     `*┃ ◈ ᴘʀᴇғɪx     ➤ ${prefix}*`,
@@ -128,7 +126,7 @@ async function readMenuImage(conn, imagePath) {
 
 Module({
   command: "menu",
-  aliases: ["startmenu", "allmenu"],
+  aliases: ["startmenu", "allmenu", "list"],
   package: "general",
   description: "Show the dynamic random-image PABITRA menu",
   usage: ".menu",
@@ -161,9 +159,9 @@ Module({
           productImage: imageMessage,
           productId: "PABITRA-MENU",
           title: BOT_NAME,
-          description: "PABITRA BOT command menu",
+          description: "📍 WhatsApp bot menu • 🏷️ free tools",
           currencyCode: "USD",
-          priceAmount1000: 99999000,
+          priceAmount1000: 0,
           retailerId: "PABITRA-BOT",
           url: PAIR_URL,
           productImageCount: 1,
@@ -178,7 +176,7 @@ Module({
         messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
         interactiveMessage: P.create({
           body: P.Body.create({ text: body }),
-          footer: P.Footer.create({ text: config.brandLine }),
+          footer: P.Footer.create({ text: "Made with love by —͞𝐏ᴀʙɪᴛʀᴀ-𝐁ᴏᴛ" }),
           header: productHeader,
           nativeFlowMessage: P.NativeFlowMessage.create({ buttons: buildMenuButtons(prefix, config.owner) }),
         }),
